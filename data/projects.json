@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Delicious Food",
+    "category": "affiche",
+    "type": "AFFICHE · RESTAURATION",
+    "image": "assets/restaurant-poster.png",
+    "alt": "Affiche de restaurant Delicious Food avec des plats et les informations de réservation.",
+    "description": "Visuel promotionnel pour un restaurant, son menu et ses réservations.",
+    "tags": ["Affiche", "Restauration"]
+  },
+  {
+    "title": "Tijaniya World",
+    "category": "identite",
+    "type": "LOGO · IDENTITÉ VISUELLE",
+    "image": "assets/tijaniya-world-logo.png",
+    "alt": "Logo Tijaniya World en vert et orange sur fond blanc.",
+    "description": "Création d’un logo typographique en vert et orange.",
+    "tags": ["Logo", "Identité visuelle"]
+  },
+  {
+    "title": "SENIMO",
+    "category": "immobilier",
+    "type": "COMMUNICATION · IMMOBILIER",
+    "image": "assets/senimo-immobilier.jpeg",
+    "alt": "Affiche publicitaire SENIMO présentant des services et projets immobiliers.",
+    "description": "Visuel de présentation des services et opportunités du groupe immobilier.",
+    "tags": ["Immobilier", "Communication"]
+  },
+  {
+    "title": "Cours gratuits de langues",
+    "category": "affiche",
+    "type": "AFFICHE · FORMATION",
+    "image": "assets/cours-anglais-allemand.jpg",
+    "alt": "Affiche de l’Institut de formation River Rain pour des cours gratuits d’anglais et d’allemand.",
+    "description": "Affiche promotionnelle pour des cours d’anglais et d’allemand.",
+    "tags": ["Affiche", "Formation"]
+  },
+  {
+    "title": "Racine Immo",
+    "category": "immobilier",
+    "type": "COMMUNICATION · IMMOBILIER",
+    "image": "assets/racine-immo.jpeg",
+    "alt": "Visuel Racine Immo présentant une maison et plusieurs pièces intérieures.",
+    "description": "Création graphique autour d’un bien immobilier et de ses espaces.",
+    "tags": ["Immobilier", "Communication"]
+  },
+  {
+    "title": "Ziara de Diakhsao Saloum",
+    "category": "affiche",
+    "type": "AFFICHE · ÉVÉNEMENT",
+    "image": "assets/ziara-diakhsao.jpeg",
+    "alt": "Affiche annonçant la ziara annuelle de Diakhsao Saloum du 9 janvier 2027.",
+    "description": "Affiche d’annonce pour la ziara annuelle du 9 janvier 2027.",
+    "tags": ["Affiche", "Événement"]
+  },
+  {
+    "title": "Glow Up 2.0",
+    "category": "affiche",
+    "type": "AFFICHE · BEAUTÉ",
+    "image": "assets/glow-up-2-affiche.jpeg",
+    "alt": "Affiche rose Glow Up 2.0 présentant des soins de beauté et des produits cosmétiques.",
+    "description": "Affiche promotionnelle pour une gamme de soins et de produits de beauté.",
+    "tags": ["Affiche", "Beauté"]
+  },
+  {
+    "title": "Terrain à vendre — Malicounda Waly",
+    "category": "immobilier",
+    "type": "COMMUNICATION · IMMOBILIER",
+    "image": "assets/terrain-a-vendre.jpeg",
+    "alt": "Affiche d’un terrain de 600 m² à vendre à Malicounda Waly, avec eau, électricité et délibération.",
+    "description": "Annonce d’un terrain habitable de 600 m² à Malicounda Waly, sur la route de la mairie.",
+    "tags": ["Immobilier", "Terrain"]
+  }
+]
