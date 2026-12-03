@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#020617">
+    <meta name="description" content="Portfolio de Fatime TOURE, étudiante en informatique appliquée à la gestion des entreprises et spécialisée en design graphique.">
+    <title>Fatime TOURE — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <nav class="section-indicator" aria-label="Navigation des sections">
+      <a href="#accueil" data-section="accueil" class="active" aria-label="Accueil"><span>Accueil</span></a>
+      <a href="#apropos" data-section="apropos" aria-label="À propos"><span>À propos</span></a>
+      <a href="#formation" data-section="formation" aria-label="Formation"><span>Formation</span></a>
+      <a href="#competences" data-section="competences" aria-label="Compétences"><span>Compétences</span></a>
+      <a href="#projets" data-section="projets" aria-label="Réalisations"><span>Réalisations</span></a>
+      <a href="#contact" data-section="contact" aria-label="Contact"><span>Contact</span></a>
+    </nav>
+    <header class="site-header">
+      <a class="brand" href="#accueil" aria-label="Fatime TOURE, accueil">
+        <span class="brand-mark">FT<span>.</span></span>
+        <span>Fatime <span class="brand-muted">TOURE</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation">
+        <span></span><span></span>
+      </button>
+      <nav class="navigation" id="navigation" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#formation">Formation</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Réalisations</a>
+        <a class="nav-contact" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Activer le thème clair" title="Changer de thème">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="hero section-wrap" id="accueil">
+        <div class="hero-copy">
+          <p class="greeting"><span class="greeting-dot"></span> Bonjour, bienvenue dans mon univers.</p>
+          <h1>Je suis<br><span class="hero-name">Fatime<br>TOURE<span class="title-period">.</span></span></h1>
+          <p class="hero-role"><span>Étudiante en informatique de gestion</span><span class="role-divider">·</span><span>Spécialisée en design graphique</span></p>
+          <p class="hero-description">En deuxième année d’informatique appliquée à la gestion des entreprises, je donne vie à mes idées à travers des créations graphiques et des projets numériques.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projets">Découvrir mes réalisations <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#apropos">En savoir plus <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-socials">
+            <span>Portfolio créatif <i aria-hidden="true">✳</i></span>
+            <span>Créativité <i aria-hidden="true">✳</i></span>
+            <span>Curiosité <i aria-hidden="true">✳</i></span>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="portrait-glow" aria-hidden="true"></div>
+          <div class="portrait-orbit orbit-one" aria-hidden="true"></div>
+          <div class="portrait-orbit orbit-two" aria-hidden="true"></div>
+          <img class="hero-portrait" src="assets/fatime-toure.png" alt="Portrait professionnel de Fatime TOURE dans un bureau élégant.">
+          <div class="portrait-badge"><span class="status-dot"></span><span>Design graphique<br><strong>et créativité</strong></span></div>
+          <span class="portrait-index mono-label">FATIME TOURE · PORTFOLIO</span>
+        </div>
+        <a class="scroll-cue" href="#apropos"><span>↓</span> DÉFILER POUR EXPLORER</a>
+      </section>
+
+      <section class="about section-wrap section-pad" id="apropos">
+        <div class="section-heading reveal">
+          <span class="section-index mono-label">01 / À PROPOS</span>
+          <h2>Créer avec sens,<br><span class="muted-heading">apprendre sans cesse.</span></h2>
+        </div>
+        <div class="about-layout reveal">
+          <div class="about-portrait-wrap">
+            <div class="about-image-glow" aria-hidden="true"></div>
+            <img src="assets/fatime-about.jpeg" alt="Portrait de Fatime TOURE dans un espace intérieur.">
+            <span class="about-photo-caption">CRÉATIVITÉ · DESIGN · NUMÉRIQUE</span>
+          </div>
+          <div class="about-content">
+            <span class="about-badge"><span class="status-dot"></span> Qui suis-je ?</span>
+            <h3>Étudiante en informatique, passionnée par le design graphique.</h3>
+            <p>Je suis Fatime TOURE, en deuxième année d’informatique appliquée à la gestion des entreprises. Je me suis spécialisée en design graphique et j’aime imaginer des visuels qui attirent l’œil et transmettent une idée.</p>
+            <p>Mes réalisations explorent différents univers, de la communication événementielle aux supports de marque. Chaque projet est pour moi une nouvelle occasion d’apprendre et de progresser.</p>
+            <div class="about-tags"><span>Design graphique</span><span>Informatique</span><span>Gestion</span></div>
+            <a class="button button-outline" href="#projets">Voir mes créations <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="about-facts reveal">
+          <div class="fact"><strong>02<span>ᵉ</span></strong><span>année d’études</span></div>
+          <div class="fact"><strong>06</strong><span>réalisations présentées</span></div>
+          <div class="fact"><strong>01</strong><span>spécialisation graphique</span></div>
+        </div>
+      </section>
+
+      <section class="education section-wrap section-pad" id="formation">
+        <div class="section-heading reveal">
+          <span class="section-index mono-label">02 / FORMATION</span>
+          <h2>Mon parcours<br><span class="muted-heading">académique.</span></h2>
+        </div>
+        <p class="section-intro reveal">Une formation au croisement de l’informatique, de la gestion et de la création visuelle.</p>
+        <div class="education-layout">
+          <div class="education-heading reveal">
+            <span class="education-icon" aria-hidden="true">✳</span>
+            <div><span>Formation en cours</span><h3>Informatique & gestion</h3></div>
+          </div>
+          <article class="education-card reveal">
+            <span class="education-status"><span class="status-dot"></span> EN COURS · 2ᵉ ANNÉE</span>
+            <h3>Informatique appliquée à la gestion des entreprises</h3>
+            <p>Deuxième année de formation, avec une spécialisation en design graphique.</p>
+            <div class="education-tags"><span>Informatique appliquée</span><span>Gestion des entreprises</span><span>Design graphique</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="projects section-wrap section-pad" id="projets">
+        <div class="section-heading projects-heading reveal">
+          <div><span class="section-index mono-label">04 / RÉALISATIONS</span><h2>Des créations<br><span class="muted-heading">pour faire passer une idée.</span></h2></div>
+          <p>Voici une sélection de mes réalisations en design graphique. Cliquez sur un visuel pour l’afficher en entier.</p>
+        </div>
+        <div class="project-filters reveal" role="group" aria-label="Filtrer les projets">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tout <span>06</span></button>
+          <button class="filter-button" type="button" data-filter="affiche" aria-pressed="false">Affiches & flyers <span>03</span></button>
+          <button class="filter-button" type="button" data-filter="identite" aria-pressed="false">Identité visuelle <span>01</span></button>
+          <button class="filter-button" type="button" data-filter="immobilier" aria-pressed="false">Immobilier <span>02</span></button>
+          <button class="filter-button" type="button" data-filter="autre" aria-pressed="false" hidden>Autre <span>00</span></button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="affiche">
+            <button class="project-visual project-image restaurant-image" type="button" data-project-open aria-label="Agrandir l’affiche du restaurant Delicious Food">
+              <img src="assets/restaurant-poster.png" alt="Affiche de restaurant Delicious Food avec des plats et les informations de réservation.">
+              <span class="project-open-icon" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info"><div><span class="project-type mono-label">AFFICHE · RESTAURATION</span><h3>Delicious Food</h3></div><p>Visuel promotionnel pour un restaurant, son menu et ses réservations.</p></div>
+            <div class="project-tags"><span>Affiche</span><span>Restauration</span></div>
+          </article>
+          <article class="project-card reveal" data-category="identite">
+            <button class="project-visual project-image tijaniya-image" type="button" data-project-open aria-label="Agrandir le logo Tijaniya World">
+              <img src="assets/tijaniya-world-logo.png" alt="Logo Tijaniya World en vert et orange sur fond blanc.">
+              <span class="project-open-icon" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info"><div><span class="project-type mono-label">LOGO · IDENTITÉ VISUELLE</span><h3>Tijaniya World</h3></div><p>Création d’un logo typographique en vert et orange.</p></div>
+            <div class="project-tags"><span>Logo</span><span>Identité visuelle</span></div>
+          </article>
+          <article class="project-card reveal" data-category="immobilier">
+            <button class="project-visual project-image senimo-image" type="button" data-project-open aria-label="Agrandir le visuel immobilier SENIMO">
+              <img src="assets/senimo-immobilier.jpeg" alt="Affiche publicitaire SENIMO présentant des services et projets immobiliers.">
+              <span class="project-open-icon" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info"><div><span class="project-type mono-label">COMMUNICATION · IMMOBILIER</span><h3>SENIMO</h3></div><p>Visuel de présentation des services et opportunités du groupe immobilier.</p></div>
+            <div class="project-tags"><span>Immobilier</span><span>Communication</span></div>
+          </article>
+          <article class="project-card reveal" data-category="affiche">
+            <button class="project-visual project-image guide-image" type="button" data-project-open aria-label="Agrandir l’affiche des cours gratuits d’anglais et d’allemand">
+              <img src="assets/cours-anglais-allemand.jpg" alt="Affiche de l’Institut de formation River Rain pour des cours gratuits d’anglais et d’allemand.">
+              <span class="project-open-icon" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info"><div><span class="project-type mono-label">AFFICHE · FORMATION</span><h3>Cours gratuits de langues</h3></div><p>Affiche promotionnelle pour des cours d’anglais et d’allemand.</p></div>
+            <div class="project-tags"><span>Affiche</span><span>Formation</span></div>
+          </article>
+          <article class="project-card reveal" data-category="immobilier">
+            <button class="project-visual project-image racine-image" type="button" data-project-open aria-label="Agrandir le visuel immobilier Racine Immo">
+              <img src="assets/racine-immo.jpeg" alt="Visuel Racine Immo présentant une maison et plusieurs pièces intérieures.">
+              <span class="project-open-icon" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info"><div><span class="project-type mono-label">COMMUNICATION · IMMOBILIER</span><h3>Racine Immo</h3></div><p>Création graphique autour d’un bien immobilier et de ses espaces.</p></div>
+            <div class="project-tags"><span>Immobilier</span><span>Communication</span></div>
+          </article>
+          <article class="project-card reveal" data-category="affiche">
+            <button class="project-visual project-image ziara-image" type="button" data-project-open aria-label="Agrandir l’affiche de la ziara annuelle de Diakhsao Saloum">
+              <img src="assets/ziara-diakhsao.jpeg" alt="Affiche annonçant la ziara annuelle de Diakhsao Saloum du 9 janvier 2027.">
+              <span class="project-open-icon" aria-hidden="true">↗</span>
+            </button>
+            <div class="project-info"><div><span class="project-type mono-label">AFFICHE · ÉVÉNEMENT</span><h3>Ziara de Diakhsao Saloum</h3></div><p>Affiche d’annonce pour la ziara annuelle du 9 janvier 2027.</p></div>
+            <div class="project-tags"><span>Affiche</span><span>Événement</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills section-wrap section-pad" id="competences">
+        <div class="section-heading reveal">
+          <span class="section-index mono-label">03 / DOMAINES</span>
+          <h2>À la rencontre<br><span class="muted-heading">du design et du numérique.</span></h2>
+        </div>
+        <div class="skills-layout">
+          <p class="skills-intro reveal">Mon parcours associe la créativité visuelle aux outils informatiques et aux enjeux de la gestion d’entreprise.</p>
+          <div class="skill-groups reveal">
+            <article class="skill-card"><span class="skill-number mono-label">01 / CRÉATION</span><span class="skill-icon" aria-hidden="true">✳</span><h3>Design graphique</h3><p>Création de visuels et de supports graphiques pour présenter une marque, une offre ou un événement.</p><div class="skill-pills"><span>Affiches</span><span>Logos</span><span>Communication visuelle</span></div></article>
+            <article class="skill-card"><span class="skill-number mono-label">02 / NUMÉRIQUE</span><span class="skill-icon" aria-hidden="true">⌘</span><h3>Informatique appliquée</h3><p>Une formation tournée vers l’utilisation de l’informatique dans le contexte des entreprises.</p><div class="skill-pills"><span>Informatique</span><span>Outils numériques</span></div></article>
+            <article class="skill-card"><span class="skill-number mono-label">03 / GESTION</span><span class="skill-icon" aria-hidden="true">↗</span><h3>Gestion d’entreprise</h3><p>Comprendre les besoins d’une organisation et la place des solutions numériques dans sa gestion.</p><div class="skill-pills"><span>Gestion</span><span>Organisation</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section-wrap" id="contact">
+        <div class="contact-top mono-label"><span>05 / ET SI ON EN PARLAIT ?</span><span>FATIME TOURE · DESIGN GRAPHIQUE</span></div>
+        <div class="contact-main reveal"><h2>Une idée en tête ?<br><span>Écrivons la suite.</span></h2><span class="contact-button" aria-hidden="true">↗</span></div>
+        <div class="contact-bottom"><span class="contact-email">Mes coordonnées arrivent bientôt</span><p>Vous pouvez aussi m’envoyer<br>vos réalisations pour la galerie.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer section-wrap"><a class="brand footer-brand" href="#accueil"><span class="brand-mark">FT<span>.</span></span><span>Fatime <span class="brand-muted">TOURE</span></span></a><span>© <span id="current-year">2026</span> Fatime TOURE. Fait avec créativité <span class="footer-heart">♥</span></span><a class="back-to-top" href="#accueil">RETOUR EN HAUT ↑</a></footer>
+    <dialog class="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-content">
+        <button class="dialog-close" type="button" aria-label="Fermer l’aperçu">×</button>
+        <img class="dialog-image" src="" alt="">
+        <div class="dialog-caption"><span class="dialog-category mono-label"></span><h2 id="dialog-title"></h2><p class="dialog-description"></p></div>
+      </div>
+    </dialog>
+  </body>
+</html>
