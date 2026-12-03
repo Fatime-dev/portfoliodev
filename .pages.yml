@@ -1,0 +1,51 @@
+media:
+  input: assets
+  output: assets
+  rename: safe
+
+content:
+  - name: projects
+    label: Réalisations
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: category
+        label: Catégorie
+        type: select
+        required: true
+        default: affiche
+        options:
+          values:
+            - value: affiche
+              label: Affiches & flyers
+            - value: identite
+              label: Identité visuelle
+            - value: immobilier
+              label: Immobilier
+            - value: autre
+              label: Autre
+      - name: type
+        label: Sous-titre
+        type: string
+        required: true
+      - name: image
+        label: Visuel
+        type: image
+        required: true
+      - name: alt
+        label: Description de l’image (accessibilité)
+        type: text
+        required: true
+      - name: description
+        label: Description du projet
+        type: text
+        required: true
+      - name: tags
+        label: Mots-clés
+        type: string
+        list: true
