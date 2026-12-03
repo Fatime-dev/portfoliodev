@@ -9,6 +9,9 @@ const dialogCategory = document.querySelector(".dialog-category");
 const dialogTitle = document.querySelector("#dialog-title");
 const dialogDescription = document.querySelector(".dialog-description");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const projectCategories = new Set(Array.from(filterButtons, (button) => button.dataset.filter).filter((category) => category !== "all"));
+let revealObserver;
+
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem("portfolio-theme", theme);
@@ -80,6 +83,129 @@ function applyProjectFilter(filter) {
   });
 }
 
+function updateProjectCounts(projects) {
+  const counts = projects.reduce((total, project) => {
+    total[project.category] = (total[project.category] || 0) + 1;
+    return total;
+  }, {});
+
+  filterButtons.forEach((button) => {
+    const filter = button.dataset.filter;
+    const count = filter === "all" ? projects.length : counts[filter] || 0;
+    button.querySelector("[data-filter-count]").textContent = String(count).padStart(2, "0");
+    if (filter !== "all") {
+      button.hidden = count === 0;
+    }
+  });
+
+  document.querySelector("#project-total").textContent = String(projects.length).padStart(2, "0");
+}
+
+function validateProjects(projects) {
+  if (!Array.isArray(projects)) {
+    throw new Error("Le fichier des réalisations doit contenir une liste.");
+  }
+
+  return projects.map((project, index) => {
+    const projectNumber = index + 1;
+    if (!project || typeof project !== "object" || Array.isArray(project)) {
+      throw new Error(`La réalisation n°${projectNumber} est invalide.`);
+    }
+
+    for (const field of ["title", "category", "type", "image", "alt", "description"]) {
+      if (typeof project[field] !== "string" || !project[field].trim()) {
+        throw new Error(`Le champ « ${field} » manque dans la réalisation n°${projectNumber}.`);
+      }
+    }
+    if (!projectCategories.has(project.category)) {
+      throw new Error(`La catégorie de la réalisation n°${projectNumber} n’est pas reconnue.`);
+    }
+    if (project.tags !== undefined && (!Array.isArray(project.tags) || !project.tags.every((tag) => typeof tag === "string"))) {
+      throw new Error(`Les mots-clés de la réalisation n°${projectNumber} sont invalides.`);
+    }
+
+    const imageUrl = new URL(project.image, document.baseURI);
+    const assetsUrl = new URL("assets/", document.baseURI);
+    if (imageUrl.origin !== window.location.origin || !imageUrl.pathname.startsWith(assetsUrl.pathname)) {
+      throw new Error(`L’image de la réalisation n°${projectNumber} doit se trouver dans le dossier assets.`);
+    }
+
+    return { ...project, tags: project.tags || [], image: imageUrl.href };
+  });
+}
+
+function createProjectCard(project) {
+  const card = document.createElement("article");
+  card.className = "project-card reveal";
+  card.dataset.category = project.category;
+
+  const visual = document.createElement("button");
+  visual.className = "project-visual project-image";
+  visual.type = "button";
+  visual.setAttribute("data-project-open", "");
+  visual.setAttribute("aria-label", `Agrandir la réalisation « ${project.title} »`);
+
+  const image = document.createElement("img");
+  image.src = project.image;
+  image.alt = project.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  visual.append(image);
+
+  const openIcon = document.createElement("span");
+  openIcon.className = "project-open-icon";
+  openIcon.setAttribute("aria-hidden", "true");
+  openIcon.textContent = "↗";
+  visual.append(openIcon);
+
+  const info = document.createElement("div");
+  info.className = "project-info";
+  const titleGroup = document.createElement("div");
+  const type = document.createElement("span");
+  type.className = "project-type mono-label";
+  type.textContent = project.type;
+  const title = document.createElement("h3");
+  title.textContent = project.title;
+  titleGroup.append(type, title);
+
+  const description = document.createElement("p");
+  description.textContent = project.description;
+  info.append(titleGroup, description);
+  card.append(visual, info);
+
+  if (project.tags.length) {
+    const tags = document.createElement("div");
+    tags.className = "project-tags";
+    project.tags.forEach((tag) => {
+      const label = document.createElement("span");
+      label.textContent = tag;
+      tags.append(label);
+    });
+    card.append(tags);
+  }
+
+  return card;
+}
+
+async function loadProjects() {
+  const response = await fetch("data/projects.json", { cache: "no-cache" });
+  if (!response.ok) {
+    throw new Error(`Impossible de charger les réalisations (HTTP ${response.status}).`);
+  }
+
+  const projects = validateProjects(await response.json());
+  projectGrid.replaceChildren(...projects.map(createProjectCard));
+  updateProjectCounts(projects);
+  applyProjectFilter("all");
+  projectGrid.querySelectorAll(".project-card").forEach((card) => {
+    if (revealObserver) {
+      revealObserver.observe(card);
+    } else {
+      card.classList.add("is-visible");
+    }
+  });
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => applyProjectFilter(button.dataset.filter));
 });
@@ -113,7 +239,7 @@ projectDialog.addEventListener("click", (event) => {
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
 
 if ("IntersectionObserver" in window && !prefersReducedMotion) {
-  const observer = new IntersectionObserver((entries, currentObserver) => {
+  revealObserver = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
@@ -122,8 +248,17 @@ if ("IntersectionObserver" in window && !prefersReducedMotion) {
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 } else {
   document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
 }
+
+loadProjects().catch((error) => {
+  console.error("Erreur lors du chargement des réalisations :", error);
+  const message = document.createElement("p");
+  message.className = "project-load-message";
+  message.setAttribute("role", "alert");
+  message.textContent = "Les réalisations n’ont pas pu être chargées. Merci de réessayer plus tard.";
+  projectGrid.replaceChildren(message);
+});
 

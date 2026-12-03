@@ -130,6 +130,7 @@ h1, h2, h3, p { margin-top: 0; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 20px; }
 .project-card { min-width: 0; }
 .project-card.is-hidden { display: none; }
+.project-load-message { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
 .project-visual { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; padding: 14px; border: 0; border-radius: 3px; cursor: zoom-in; transition: transform .2s ease, box-shadow .2s ease; }
 .project-visual:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(32 35 31 / 12%); }
 .project-visual:focus-visible, .filter-button:focus-visible, .dialog-close:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 3px; }

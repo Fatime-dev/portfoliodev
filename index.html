@@ -96,7 +96,7 @@
         </div>
         <div class="about-facts reveal">
           <div class="fact"><strong>02<span>ᵉ</span></strong><span>année d’études</span></div>
-          <div class="fact"><strong>06</strong><span>réalisations présentées</span></div>
+          <div class="fact"><strong id="project-total">06</strong><span>réalisations présentées</span></div>
           <div class="fact"><strong>01</strong><span>spécialisation graphique</span></div>
         </div>
       </section>
@@ -124,64 +124,17 @@
       <section class="projects section-wrap section-pad" id="projets">
         <div class="section-heading projects-heading reveal">
           <div><span class="section-index mono-label">04 / RÉALISATIONS</span><h2>Des créations<br><span class="muted-heading">pour faire passer une idée.</span></h2></div>
-          <p>Voici une sélection de mes réalisations en design graphique. Cliquez sur un visuel pour l’afficher en entier.</p>
+          <p>Voici une sélection de mes réalisations en design graphique. Cliquez sur un visuel pour l’afficher en entier.<br><a class="text-link projects-manage-link" href="https://app.pagescms.org/" target="_blank" rel="noopener noreferrer">Modifier la galerie <span aria-hidden="true">↗</span></a></p>
         </div>
         <div class="project-filters reveal" role="group" aria-label="Filtrer les projets">
-          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tout <span>06</span></button>
-          <button class="filter-button" type="button" data-filter="affiche" aria-pressed="false">Affiches & flyers <span>03</span></button>
-          <button class="filter-button" type="button" data-filter="identite" aria-pressed="false">Identité visuelle <span>01</span></button>
-          <button class="filter-button" type="button" data-filter="immobilier" aria-pressed="false">Immobilier <span>02</span></button>
-          <button class="filter-button" type="button" data-filter="autre" aria-pressed="false" hidden>Autre <span>00</span></button>
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tout <span data-filter-count>00</span></button>
+          <button class="filter-button" type="button" data-filter="affiche" aria-pressed="false">Affiches & flyers <span data-filter-count>00</span></button>
+          <button class="filter-button" type="button" data-filter="identite" aria-pressed="false">Identité visuelle <span data-filter-count>00</span></button>
+          <button class="filter-button" type="button" data-filter="immobilier" aria-pressed="false">Immobilier <span data-filter-count>00</span></button>
+          <button class="filter-button" type="button" data-filter="autre" aria-pressed="false" hidden>Autre <span data-filter-count>00</span></button>
         </div>
         <div class="project-grid">
-          <article class="project-card reveal" data-category="affiche">
-            <button class="project-visual project-image restaurant-image" type="button" data-project-open aria-label="Agrandir l’affiche du restaurant Delicious Food">
-              <img src="assets/restaurant-poster.png" alt="Affiche de restaurant Delicious Food avec des plats et les informations de réservation.">
-              <span class="project-open-icon" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info"><div><span class="project-type mono-label">AFFICHE · RESTAURATION</span><h3>Delicious Food</h3></div><p>Visuel promotionnel pour un restaurant, son menu et ses réservations.</p></div>
-            <div class="project-tags"><span>Affiche</span><span>Restauration</span></div>
-          </article>
-          <article class="project-card reveal" data-category="identite">
-            <button class="project-visual project-image tijaniya-image" type="button" data-project-open aria-label="Agrandir le logo Tijaniya World">
-              <img src="assets/tijaniya-world-logo.png" alt="Logo Tijaniya World en vert et orange sur fond blanc.">
-              <span class="project-open-icon" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info"><div><span class="project-type mono-label">LOGO · IDENTITÉ VISUELLE</span><h3>Tijaniya World</h3></div><p>Création d’un logo typographique en vert et orange.</p></div>
-            <div class="project-tags"><span>Logo</span><span>Identité visuelle</span></div>
-          </article>
-          <article class="project-card reveal" data-category="immobilier">
-            <button class="project-visual project-image senimo-image" type="button" data-project-open aria-label="Agrandir le visuel immobilier SENIMO">
-              <img src="assets/senimo-immobilier.jpeg" alt="Affiche publicitaire SENIMO présentant des services et projets immobiliers.">
-              <span class="project-open-icon" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info"><div><span class="project-type mono-label">COMMUNICATION · IMMOBILIER</span><h3>SENIMO</h3></div><p>Visuel de présentation des services et opportunités du groupe immobilier.</p></div>
-            <div class="project-tags"><span>Immobilier</span><span>Communication</span></div>
-          </article>
-          <article class="project-card reveal" data-category="affiche">
-            <button class="project-visual project-image guide-image" type="button" data-project-open aria-label="Agrandir l’affiche des cours gratuits d’anglais et d’allemand">
-              <img src="assets/cours-anglais-allemand.jpg" alt="Affiche de l’Institut de formation River Rain pour des cours gratuits d’anglais et d’allemand.">
-              <span class="project-open-icon" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info"><div><span class="project-type mono-label">AFFICHE · FORMATION</span><h3>Cours gratuits de langues</h3></div><p>Affiche promotionnelle pour des cours d’anglais et d’allemand.</p></div>
-            <div class="project-tags"><span>Affiche</span><span>Formation</span></div>
-          </article>
-          <article class="project-card reveal" data-category="immobilier">
-            <button class="project-visual project-image racine-image" type="button" data-project-open aria-label="Agrandir le visuel immobilier Racine Immo">
-              <img src="assets/racine-immo.jpeg" alt="Visuel Racine Immo présentant une maison et plusieurs pièces intérieures.">
-              <span class="project-open-icon" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info"><div><span class="project-type mono-label">COMMUNICATION · IMMOBILIER</span><h3>Racine Immo</h3></div><p>Création graphique autour d’un bien immobilier et de ses espaces.</p></div>
-            <div class="project-tags"><span>Immobilier</span><span>Communication</span></div>
-          </article>
-          <article class="project-card reveal" data-category="affiche">
-            <button class="project-visual project-image ziara-image" type="button" data-project-open aria-label="Agrandir l’affiche de la ziara annuelle de Diakhsao Saloum">
-              <img src="assets/ziara-diakhsao.jpeg" alt="Affiche annonçant la ziara annuelle de Diakhsao Saloum du 9 janvier 2027.">
-              <span class="project-open-icon" aria-hidden="true">↗</span>
-            </button>
-            <div class="project-info"><div><span class="project-type mono-label">AFFICHE · ÉVÉNEMENT</span><h3>Ziara de Diakhsao Saloum</h3></div><p>Affiche d’annonce pour la ziara annuelle du 9 janvier 2027.</p></div>
-            <div class="project-tags"><span>Affiche</span><span>Événement</span></div>
-          </article>
+          <p class="project-load-message" role="status">Chargement des réalisations…</p>
         </div>
       </section>
 
